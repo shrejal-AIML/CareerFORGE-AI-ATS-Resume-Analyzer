@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>CareerFORGE AI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>CareerFORGE AI</h1>
+
+    <h2>ATS Resume Analyzer</h2>
+
+    <p>Upload your resume and compare it with a Job Description.</p>
+
+    <hr>
+
+    <form action="/analyze" method="POST" enctype="multipart/form-data">
+
+        <label><b>Upload Resume (PDF)</b></label>
+
+        <input
+            type="file"
+            name="resume"
+            accept=".pdf"
+            required
+        >
+
+        <label><b>Select Job Role</b></label>
+
+        <select name="job_role">
+
+            <option>Machine Learning Intern</option>
+
+            <option>Data Analyst</option>
+
+            <option>NLP Engineer</option>
+
+        </select>
+
+        <button type="submit">Analyze Resume</button>
+
+    </form>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,8 @@
+Required Skills:
+Python
+SQL
+Excel
+Power BI
+Pandas
+Data Visualization
+Statistics

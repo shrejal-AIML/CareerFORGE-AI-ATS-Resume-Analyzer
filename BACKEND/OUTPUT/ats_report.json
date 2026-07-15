@@ -1,0 +1,15 @@
+{
+    "ats_score": 100.0,
+    "matched_skills": [
+        "Python",
+        "Machine Learning",
+        "Pandas",
+        "NumPy",
+        "Git",
+        "Model Evaluation"
+    ],
+    "missing_skills": [],
+    "recommendations": [
+        "Excellent! Your resume matches the job description."
+    ]
+}

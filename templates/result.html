@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>CareerFORGE AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+<hr>
+
+<a href="/">
+    <button>Analyze Another Resume</button>
+</a>
+<hr>
+
+<p style="text-align:center; color:gray;">
+
+    Built by Shrejal Mishra | CareerFORGE AI | BCA AIML
+
+</p>
+<div class="container">
+
+<h1>CareerFORGE AI</h1>
+
+<h2>ATS Resume Analysis Report</h2>
+
+<hr>
+
+<h3>Candidate Details</h3>
+
+<p><b>Name:</b> {{ resume_data.name }}</p>
+
+<p><b>Email:</b> {{ resume_data.email }}</p>
+
+<p><b>Phone:</b> {{ resume_data.phone }}</p>
+
+<p>
+    <b>GitHub:</b>
+    <a href="{{ resume_data.github }}" target="_blank">
+        {{ resume_data.github }}
+    </a>
+</p>
+
+<p>
+    <b>LinkedIn:</b>
+    <a href="{{ resume_data.linkedin }}" target="_blank">
+        {{ resume_data.linkedin }}
+    </a>
+</p>
+
+<hr>
+
+<h3>ATS Score</h3>
+
+{% if ats_report.ats_score >= 80 %}
+
+<h1 style="color:green;">
+    {{ "%.2f"|format(ats_report.ats_score) }}%
+</h1>
+
+{% elif ats_report.ats_score >= 50 %}
+
+<h1 style="color:orange;">
+    {{ "%.2f"|format(ats_report.ats_score) }}%
+</h1>
+
+{% else %}
+
+<h1 style="color:red;">
+    {{ "%.2f"|format(ats_report.ats_score) }}%
+</h1>
+
+{% endif %}
+
+<hr>
+
+<h3>Matched Skills</h3>
+
+<ul>
+{% for skill in ats_report.matched_skills %}
+    <li>{{ skill }}</li>
+{% endfor %}
+</ul>
+
+<hr>
+
+<h3>Missing Skills</h3>
+
+<ul>
+{% for skill in ats_report.missing_skills %}
+    <li>{{ skill }}</li>
+{% endfor %}
+</ul>
+
+<hr>
+
+<h3>Recommendations</h3>
+
+<ul>
+{% for rec in ats_report.recommendations %}
+    <li>{{ rec }}</li>
+{% endfor %}
+</ul>
+
+</div>
+
+</body>
+</html>

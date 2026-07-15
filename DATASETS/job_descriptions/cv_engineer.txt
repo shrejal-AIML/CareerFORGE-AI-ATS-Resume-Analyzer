@@ -1,0 +1,8 @@
+Required Skills:
+Python
+OpenCV
+CNN
+Image Processing
+TensorFlow
+Deep Learning
+Git

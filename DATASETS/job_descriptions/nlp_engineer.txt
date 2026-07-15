@@ -1,0 +1,8 @@
+Required Skills:
+Python
+NLP
+TF-IDF
+spaCy
+NLTK
+Transformers
+Text Classification
